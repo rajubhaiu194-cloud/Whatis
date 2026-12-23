@@ -1,0 +1,6 @@
+{
+  "name": "Hybrid Wallet",
+  "description": "Mobile-first Hybrid Wallet with points/store-credit ledger, JazzCash/EasyPaisa/PayFast top-ups, idempotent checkout & refunds, and Node.js backend API integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

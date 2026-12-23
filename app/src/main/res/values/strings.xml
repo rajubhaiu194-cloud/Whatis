@@ -1,0 +1,125 @@
+<resources>
+    <string name="app_name">Hybrid Wallet</string>
+    <string name="app_subtitle">Store Credit &amp; Reward Points</string>
+
+    <!-- Navigation -->
+    <string name="nav_wallet">Wallet</string>
+    <string name="nav_topup">Top-Up</string>
+    <string name="nav_pay">Pay</string>
+    <string name="nav_ledger">Ledger</string>
+
+    <!-- Environment / Mode -->
+    <string name="env_sandbox">SANDBOX</string>
+    <string name="env_production">PROD</string>
+    <string name="env_sheet_title">Backend &amp; Environment</string>
+    <string name="env_sheet_subtitle">Merchant gateway integration — no direct EMI/banking custody</string>
+    <string name="env_mode_sandbox_title">Local Sandbox Engine</string>
+    <string name="env_mode_sandbox_desc">Runs the exact append-only ledger, bonus, idempotency, and refund rules in on-device SQLite (simulating PostgreSQL).</string>
+    <string name="env_mode_remote_title">Remote Express API</string>
+    <string name="env_mode_remote_desc">Sends live HTTP requests to your Node.js + Express + PostgreSQL server endpoints.</string>
+    <string name="env_backend_url_label">API Base URL</string>
+    <string name="env_backend_url_hint">https://api.example.com/</string>
+    <string name="env_user_id_label">User ID</string>
+    <string name="env_bearer_token_label">Bearer Token (in-memory only)</string>
+    <string name="env_save_button">Apply Configuration</string>
+    <string name="env_reset_sandbox">Reset Sandbox Ledger</string>
+    <string name="env_error_url">Production API must use a valid https:// URL (http:// allowed only for localhost/10.0.2.2 in Sandbox).</string>
+    <string name="env_error_user_id">User ID must be 3–48 alphanumeric characters, hyphens, or underscores.</string>
+    <string name="env_webhook_note">Webhook HMAC signatures must always be verified server-side using process.env secrets—never embedded in the mobile app.</string>
+    <string name="env_routes_title">Mapped Backend Endpoints</string>
+
+    <!-- Wallet Home -->
+    <string name="wallet_status_active">ACTIVE</string>
+    <string name="wallet_status_suspended">SUSPENDED</string>
+    <string name="wallet_balance_label">Store Credit Balance</string>
+    <string name="wallet_points_label">Reward Points</string>
+    <string name="wallet_pkr_format">PKR %1$s</string>
+    <string name="wallet_points_format">%1$s pts</string>
+    <string name="wallet_points_equiv">≈ PKR %1$s value</string>
+    <string name="wallet_total_power">Combined Purchasing Power</string>
+    <string name="wallet_ledger_source">Computed from append-only ledger</string>
+    <string name="wallet_quick_topup">Top-Up</string>
+    <string name="wallet_quick_pay">Pay Order</string>
+    <string name="wallet_refresh_cd">Refresh wallet summary</string>
+    <string name="wallet_recent_activity">Recent Ledger Entries</string>
+    <string name="wallet_view_all">View All</string>
+    <string name="wallet_stat_credits">Total Credits</string>
+    <string name="wallet_stat_debits">Total Debits</string>
+    <string name="wallet_stat_entries">Ledger Rows</string>
+    <string name="wallet_last_synced">Synced: %1$s</string>
+    <string name="wallet_empty_title">No ledger activity yet</string>
+    <string name="wallet_empty_body">Use Top-Up to create a JazzCash, EasyPaisa, or PayFast payment intent and confirm it via webhook.</string>
+    <string name="wallet_pending_intents">Pending Top-Up Intents</string>
+
+    <!-- Top-Up Flow -->
+    <string name="topup_title">Add Funds</string>
+    <string name="topup_subtitle">Merchant gateway top-up with instant reward points preview</string>
+    <string name="topup_choose_provider">Select Payment Gateway</string>
+    <string name="provider_jazzcash">JazzCash</string>
+    <string name="provider_easypaisa">EasyPaisa</string>
+    <string name="provider_payfast">PayFast</string>
+    <string name="provider_bonus_rate">%1$s bonus pts</string>
+    <string name="topup_amount_label">Amount (PKR)</string>
+    <string name="topup_amount_hint">Enter 100 – 500,000</string>
+    <string name="topup_preview_title">Credit &amp; Bonus Preview</string>
+    <string name="topup_preview_credit">Wallet Credit</string>
+    <string name="topup_preview_points">Bonus Points</string>
+    <string name="topup_preview_total">Effective Value</string>
+    <string name="topup_create_intent">Create Top-Up Intent</string>
+    <string name="topup_creating_intent">Creating Intent…</string>
+    <string name="topup_intent_card_title">Active Payment Intent</string>
+    <string name="topup_intent_id_label">Intent ID</string>
+    <string name="topup_intent_status_pending">PENDING WEBHOOK</string>
+    <string name="topup_intent_status_confirmed">CONFIRMED</string>
+    <string name="topup_confirm_webhook">Confirm via Webhook</string>
+    <string name="topup_replay_webhook">Replay Webhook (Test Idempotency)</string>
+    <string name="topup_error_amount">Enter a whole amount between PKR 100 and PKR 500,000.</string>
+    <string name="topup_webhook_note">Duplicate webhooks with the same reference_id return idempotent OK without double-crediting.</string>
+    <string name="topup_merchant_disclaimer">Sandbox merchant gateway checkout — connects to your licensed PSP merchant account in production.</string>
+
+    <!-- Checkout / Pay Flow -->
+    <string name="pay_title">Checkout &amp; Pay</string>
+    <string name="pay_subtitle">Idempotent order payment by orderId with automatic failure refunds</string>
+    <string name="pay_order_id_label">Order ID (Idempotency Key)</string>
+    <string name="pay_new_order_cd">Generate new order ID</string>
+    <string name="pay_description_label">Order Summary</string>
+    <string name="pay_description_default">Store Order Checkout</string>
+    <string name="pay_amount_label">Order Total (PKR)</string>
+    <string name="pay_points_label">Apply Reward Points (1 pt = PKR 1)</string>
+    <string name="pay_points_max">Max: %1$s pts</string>
+    <string name="pay_use_all_points">Max Points</string>
+    <string name="pay_breakdown_title">Payment Split</string>
+    <string name="pay_breakdown_points">Points Applied</string>
+    <string name="pay_breakdown_pkr">Wallet PKR Debit</string>
+    <string name="pay_simulate_failure_title">Simulate Downstream Failure</string>
+    <string name="pay_simulate_failure_desc">Debits the order then records an automatic REFUND ledger entry so balance stays intact.</string>
+    <string name="pay_submit_button">Pay Now</string>
+    <string name="pay_processing_button">Processing…</string>
+    <string name="pay_replay_button">Retry Same orderId (Idempotency)</string>
+    <string name="pay_error_order_id">Order ID must be 3–48 alphanumeric characters, hyphens, or underscores.</string>
+    <string name="pay_error_amount">Enter a valid order total of at least PKR 1.</string>
+    <string name="pay_error_points">Points applied cannot exceed your balance or the order total.</string>
+    <string name="pay_result_success">Payment Settled</string>
+    <string name="pay_result_idempotent">Idempotent Replay (No Double Debit)</string>
+    <string name="pay_result_refunded">Checkout Failed — Automatically Refunded</string>
+
+    <!-- Ledger -->
+    <string name="ledger_title">Append-Only Ledger</string>
+    <string name="ledger_subtitle">Balances are summed from immutable CREDIT &amp; DEBIT rows</string>
+    <string name="ledger_filter_all">All</string>
+    <string name="ledger_filter_credit">Credits</string>
+    <string name="ledger_filter_debit">Debits</string>
+    <string name="ledger_filter_refund">Refunds</string>
+    <string name="ledger_ref_prefix">ref: %1$s</string>
+    <string name="ledger_empty_filter">No entries match this filter.</string>
+    <string name="ledger_entry_credit">CREDIT</string>
+    <string name="ledger_entry_debit">DEBIT</string>
+    <string name="ledger_refund_badge">REFUND</string>
+
+    <!-- Common -->
+    <string name="action_close">Close</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="cd_settings">Environment and backend settings</string>
+    <string name="cd_balance_icon">Wallet status indicator</string>
+    <string name="cd_ledger_direction">Ledger entry direction</string>
+</resources>
